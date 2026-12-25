@@ -12,7 +12,7 @@ Projet personnel de QA manuel, du plan de test au bilan, sur le site de démonst
 | 2. Décrire le besoin | [10 user stories](user-stories.csv) |
 | 3. Concevoir | [67 cas de test](03-cas-de-test.md) |
 | 4. Exécuter | [Résultats](resultats-execution.csv) |
-| 5. Tester l'API | [20 tests](atests-api.md) |
+| 5. Tester l'API | [20 tests](parabank.postman_collection.json) |
 | 6. Contrôler les données | [12 requêtes SQL](requetes.sql), |
 | 7. Signaler | [17 fiches de bugs](bugs.csv),|
 | 8. Conclure | [Bilan de test](05-bilan-de-test.md) |

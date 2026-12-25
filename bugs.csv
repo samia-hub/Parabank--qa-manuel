@@ -1,0 +1,331 @@
+Issue Type,Summary,Description,Environment,Priority,Labels
+Bug,[BUG-01] Virement : un montant à 3 décimales rend les comptes inaccessibles,"Gravité : Bloquante
+Story : US-05
+Tests liés : TC-25
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-25) :
+1. Ouvrir « Transfer Funds »
+2. Saisir le montant, choisir A vers B, cliquer sur « Transfer » (Montant : 10.555)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Montant refusé avec un message
+
+Résultat obtenu :
+- TC-25 : Virement accepté, puis « Accounts Overview » et l'API renvoient une erreur 500 pour les deux comptes. Reproduit avec 2 clients pour 10.555 et 1 client pour 0.001.
+
+Impact :
+Le client ne peut plus consulter ses comptes.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Highest,parabank
+Bug,[BUG-02] API : les données d'un client sont lisibles sans authentification,"Gravité : Critique
+Story : US-10
+Tests liés : API-04
+
+Précondition :
+Variables Postman remplies. Comptes A et B existants.
+
+Étapes (API-04) :
+1. Envoyer GET {{baseUrl}}/customers/{{customerId}}
+
+Résultat attendu :
+401 ou 403 sans authentification
+
+Résultat obtenu :
+- API-04 : 200, nom, adresse, téléphone et SSN renvoyés sans jeton ni cookie.
+
+Impact :
+Toute personne qui connaît ou devine un numéro de client peut lire son nom, son adresse et son SSN.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Highest,parabank
+Bug,[BUG-03] Identifiants oubliés : le mot de passe s'affiche en clair,"Gravité : Critique
+Story : US-02
+Tests liés : TC-12
+
+Précondition :
+Client existant avec un SSN unique, déconnecté.
+
+Étapes (TC-12) :
+1. Cliquer sur « Forgot login info? »
+2. Saisir les informations exactes du client, puis valider (Mêmes données qu'à l'inscription)
+
+Résultat attendu :
+Procédure de réinitialisation, sans afficher le mot de passe
+
+Résultat obtenu :
+- TC-12 : La page affiche l'identifiant et le mot de passe en clair, et connecte le client.
+
+Impact :
+Le mot de passe peut être lu à l'écran, et il est donc récupérable par le système.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Highest,parabank
+Bug,[BUG-04] Virement : un montant négatif est accepté et inverse le virement,"Gravité : Critique
+Story : US-05
+Tests liés : TC-19, API-10
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-19) :
+1. Ouvrir « Transfer Funds »
+2. Saisir le montant, choisir A vers B, cliquer sur « Transfer » (Montant : -50)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Virement refusé avec un message, soldes inchangés
+
+Résultat obtenu :
+- TC-19 : « Transfer Complete! ». A gagne 50 $ et B perd 50 $.
+- API-10 : 200, « Successfully transferred $-25 ».
+
+Impact :
+L'argent part du compte cible vers le compte source.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",High,parabank
+Bug,[BUG-05] Virement : un montant supérieur au solde est accepté,"Gravité : Critique
+Story : US-05
+Tests liés : TC-23, API-11
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $. (A à 404,95 $ pendant l'exécution)
+
+Étapes (TC-23) :
+1. Ouvrir « Transfer Funds »
+2. Saisir le montant, choisir A vers B, cliquer sur « Transfer » (Montant : 999999)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Virement refusé pour solde insuffisant
+
+Résultat obtenu :
+- TC-23 : Virement accepté. Le compte A passe à -999 594,05 $.
+- API-11 : 200. Compte A à -99 583,50 $.
+
+Impact :
+Un client peut virer de l'argent qu'il n'a pas. À confirmer : un découvert est-il autorisé ?","https://parabank.parasoft.com, Chrome 159, 21/12/2026",High,parabank
+Bug,[BUG-06] Paiement : un montant négatif crédite le compte du client,"Gravité : Critique
+Story : US-06
+Tests liés : TC-30
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-30) :
+1. Ouvrir « Bill Pay » et remplir le bénéficiaire (EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345)
+2. Saisir le montant, choisir le compte A, cliquer sur « Send Payment » (Montant : -20)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Paiement refusé avec un message, solde inchangé
+
+Résultat obtenu :
+- TC-30 : Paiement confirmé et compte A crédité de 20 $ (de 395,50 $ à 415,50 $).
+
+Impact :
+Un client peut augmenter son solde sans limite.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",High,parabank
+Bug,[BUG-07] Paiement : un montant supérieur au solde est accepté,"Gravité : Critique
+Story : US-06
+Tests liés : TC-32
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-32) :
+1. Ouvrir « Bill Pay » et remplir le bénéficiaire (EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345)
+2. Saisir le montant, choisir le compte A, cliquer sur « Send Payment » (Montant : 99999)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Paiement refusé pour solde insuffisant
+
+Résultat obtenu :
+- TC-32 : Paiement accepté. Le compte A passe à -99 583,50 $.
+
+Impact :
+Le compte devient très négatif. À confirmer : un découvert est-il autorisé ?","https://parabank.parasoft.com, Chrome 159, 21/12/2026",High,parabank
+Bug,[BUG-08] Ouverture de compte acceptée avec un solde insuffisant,"Gravité : Majeure
+Story : US-04
+Tests liés : TC-17
+
+Précondition :
+Compte A avec moins de 100 $ (-84,50 $ pendant l'exécution).
+
+Étapes (TC-17) :
+1. Ouvrir un compte CHECKING depuis le compte A (Type : CHECKING)
+
+Résultat attendu :
+Ouverture refusée avec un message, solde inchangé
+
+Résultat obtenu :
+- TC-17 : Compte ouvert. Le solde du compte A passe de -84,50 $ à -184,50 $.
+
+Impact :
+Le compte source devient encore plus négatif.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Medium,parabank
+Bug,[BUG-09] API : un dépôt négatif est accepté,"Gravité : Critique
+Story : US-10
+Tests liés : API-16
+
+Précondition :
+Variables Postman remplies. Comptes A et B existants.
+
+Étapes (API-16) :
+1. Envoyer POST {{baseUrl}}/deposit?accountId={{accountB}}&amount=-100
+
+Résultat attendu :
+Code 4xx, solde inchangé
+
+Résultat obtenu :
+- API-16 : 200, « Successfully deposited $-100 ».
+
+Impact :
+Un dépôt peut retirer de l'argent.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",High,parabank
+Bug,[BUG-10] Montant vide ou invalide : erreur interne au lieu d'un message clair,"Gravité : Majeure
+Story : US-05
+Tests liés : TC-21, TC-22, TC-27, TC-41
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-21) :
+1. Ouvrir « Transfer Funds »
+2. Saisir le montant, choisir A vers B, cliquer sur « Transfer » (Montant : (vide))
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Un message demande le montant
+
+Résultat obtenu :
+- TC-21 : Page « An internal error has occurred and has been logged. » Soldes inchangés.
+- TC-22 : Page « An internal error has occurred and has been logged. » Soldes inchangés.
+- TC-27 : Page « An internal error has occurred and has been logged. » Soldes inchangés.
+- TC-41 : Page « An internal error has occurred and has been logged. »
+
+Impact :
+Le client ne sait pas quoi corriger. Concerne le virement et le prêt.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Medium,parabank
+Bug,[BUG-11] Virement et paiement de 0 $ acceptés,"Gravité : Mineure
+Story : US-05
+Tests liés : TC-20, TC-31
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-20) :
+1. Ouvrir « Transfer Funds »
+2. Saisir le montant, choisir A vers B, cliquer sur « Transfer » (Montant : 0)
+3. Ouvrir « Accounts Overview »
+
+Résultat attendu :
+Virement refusé avec un message
+
+Résultat obtenu :
+- TC-20 : « Transfer Complete! $0.00 has been transferred ».
+- TC-31 : « Bill Payment Complete » pour 0,00 $.
+
+Impact :
+Des opérations sans valeur sont confirmées.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Low,parabank
+Bug,[BUG-12] Virement accepté vers le même compte,"Gravité : Mineure
+Story : US-05
+Tests liés : TC-24
+
+Précondition :
+Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.
+
+Étapes (TC-24) :
+1. Ouvrir « Transfer Funds », choisir A comme source et comme cible, puis valider (Montant : 5)
+
+Résultat attendu :
+Virement refusé avec un message
+
+Résultat obtenu :
+- TC-24 : « Transfer Complete! » alors que les deux comptes sont identiques. Solde inchangé.
+
+Impact :
+Une opération inutile est confirmée.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Low,parabank
+Bug,[BUG-13] Page privée sans connexion : erreur 500 au lieu de la page de connexion,"Gravité : Majeure
+Story : US-02
+Tests liés : TC-11
+
+Précondition :
+Client connecté.
+
+Étapes (TC-11) :
+1. Cliquer sur « Log Out »
+2. Ouvrir directement l'adresse /parabank/overview.htm
+
+Résultat attendu :
+Redirection vers la connexion, avec un message clair
+
+Résultat obtenu :
+- TC-11 : L'accès est bien bloqué, mais la page renvoie une erreur 500 : « An internal error has occurred and has been logged. »
+
+Impact :
+Le client croit à une panne après une session terminée.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Medium,parabank
+Bug,[BUG-14] API : virement sans montant renvoie une erreur 500 en HTML,"Gravité : Majeure
+Story : US-10
+Tests liés : API-12
+
+Précondition :
+Variables Postman remplies. Comptes A et B existants.
+
+Étapes (API-12) :
+1. Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}
+
+Résultat attendu :
+400 et message sur le paramètre manquant
+
+Résultat obtenu :
+- API-12 : 500 et une page HTML d'erreur.
+
+Impact :
+L'application partenaire ne peut pas comprendre l'erreur.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Medium,parabank
+Bug,[BUG-15] Inscription : un mot de passe d'un caractère est accepté,"Gravité : Majeure
+Story : US-01
+Tests liés : TC-05
+
+Précondition :
+Aucune.
+
+Étapes (TC-05) :
+1. Remplir le formulaire avec un mot de passe très court, puis valider (Mot de passe : a)
+
+Résultat attendu :
+Mot de passe refusé avec un message
+
+Résultat obtenu :
+- TC-05 : Le client est créé et connecté.
+
+Impact :
+Les comptes sont faciles à pirater.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Medium,parabank
+Bug,"[BUG-16] Inscription : des lettres sont acceptées dans le code postal, le téléphone et le SSN","Gravité : Mineure
+Story : US-01
+Tests liés : TC-06
+
+Précondition :
+Aucune.
+
+Étapes (TC-06) :
+1. Remplir ces trois champs avec des lettres, puis valider (Code postal abcde, téléphone telephone, SSN abc)
+
+Résultat attendu :
+Format refusé avec un message
+
+Résultat obtenu :
+- TC-06 : Le client est créé et connecté.
+
+Impact :
+Des données inutilisables sont enregistrées.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Low,parabank
+Bug,[BUG-17] Recherche : aucun message pour une date invalide ou une période inversée,"Gravité : Mineure
+Story : US-07
+Tests liés : TC-37, TC-38
+
+Précondition :
+Client connecté.
+
+Étapes (TC-37) :
+1. Ouvrir « Find Transactions » et choisir le compte A
+2. Remplir « Find by Date » et cliquer sur « Find Transactions » (99-99-2026)
+
+Résultat attendu :
+Un message signale la date invalide
+
+Résultat obtenu :
+- TC-37 : Tableau vide, sans message.
+- TC-38 : Tableau vide, sans message.
+
+Impact :
+Le client croit qu'il n'a aucune opération.","https://parabank.parasoft.com, Chrome 159, 21/12/2026",Low,parabank

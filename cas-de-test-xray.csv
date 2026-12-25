@@ -1,0 +1,175 @@
+Issue Id,Test Type,Summary,Description,Priority,Labels,Test Repository Path,Action,Data,Expected Result
+1,Manual,TC-01 Inscription avec des données valides,"Story : US-01
+Précondition : Identifiant jamais utilisé.",High,parabank,ParaBank/US-01 Inscription,Ouvrir la page « Register »,,Le formulaire s'affiche
+1,,,,,,,Remplir tous les champs et cliquer sur « Register »,"Prénom Test, nom Portfolio, 1 rue Demo, Paris, IDF, 75001, SSN 000-00-0000, mot de passe Demo123!","Message de création, client connecté"
+2,Manual,TC-02 Inscription avec tous les champs vides,"Story : US-01
+Précondition : Aucune.",High,parabank,ParaBank/US-01 Inscription,Ouvrir « Register » et cliquer sur « Register » sans rien saisir,,Un message d'erreur par champ obligatoire
+3,Manual,TC-03 Inscription avec deux mots de passe différents,"Story : US-01
+Précondition : Aucune.",Medium,parabank,ParaBank/US-01 Inscription,"Remplir le formulaire avec deux mots de passe différents, puis valider",Demo123! et Autre1!,Inscription refusée avec un message
+4,Manual,TC-04 Inscription avec un identifiant déjà pris,"Story : US-01
+Précondition : Un client existe avec cet identifiant.",High,parabank,ParaBank/US-01 Inscription,"Remplir le formulaire avec le même identifiant, puis valider",Identifiant existant,Inscription refusée avec un message
+5,Manual,TC-05 Inscription avec un mot de passe d'un caractère,"Story : US-01
+Précondition : Aucune.",Medium,parabank,ParaBank/US-01 Inscription,"Remplir le formulaire avec un mot de passe très court, puis valider",Mot de passe : a,Mot de passe refusé avec un message
+6,Manual,"TC-06 Inscription avec des lettres dans le code postal, le téléphone et le SSN","Story : US-01
+Précondition : Aucune.",Low,parabank,ParaBank/US-01 Inscription,"Remplir ces trois champs avec des lettres, puis valider","Code postal abcde, téléphone telephone, SSN abc",Format refusé avec un message
+7,Manual,TC-07 Connexion avec des identifiants valides,"Story : US-02
+Précondition : Client existant, déconnecté.",High,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés","Saisir l'identifiant et le mot de passe, cliquer sur « Log In »","Identifiant créé, Demo123!",La page « Accounts Overview » s'ouvre
+8,Manual,TC-08 Connexion avec un mauvais mot de passe,"Story : US-02
+Précondition : Client existant, déconnecté.",High,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés","Saisir l'identifiant et un mauvais mot de passe, puis valider",Faux999!,Accès refusé avec un message
+9,Manual,TC-09 Connexion avec les champs vides,"Story : US-02
+Précondition : Client déconnecté.",Medium,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés",Cliquer sur « Log In » sans rien saisir,,Un message demande les identifiants
+10,Manual,TC-10 Mot de passe avec une casse différente,"Story : US-02
+Précondition : Client existant avec le mot de passe Demo123!.",Medium,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés",Se connecter avec une minuscule à la place de la majuscule,demo123!,Accès refusé avec un message
+11,Manual,TC-11 Accès à une page privée après déconnexion,"Story : US-02
+Précondition : Client connecté.",High,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés",Cliquer sur « Log Out »,,Retour à l'accueil
+11,,,,,,,Ouvrir directement l'adresse /parabank/overview.htm,,"Redirection vers la connexion, avec un message clair"
+12,Manual,TC-12 Récupération des identifiants oubliés,"Story : US-02
+Précondition : Client existant avec un SSN unique, déconnecté.",High,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés",Cliquer sur « Forgot login info? »,,Le formulaire s'affiche
+12,,,,,,,"Saisir les informations exactes du client, puis valider",Mêmes données qu'à l'inscription,"Procédure de réinitialisation, sans afficher le mot de passe"
+13,Manual,TC-13 Soldes et total des comptes,"Story : US-03
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-03 Consultation des comptes,Ouvrir « Accounts Overview »,,Les deux comptes et leur total s'affichent
+13,,,,,,,Additionner les soldes,"415,50 + 100","Le total affiché est 515,50 $"
+14,Manual,TC-14 Détail des opérations d'un compte,"Story : US-03
+Précondition : Compte A avec l'ouverture de B (100 $) et un virement de 50 $.",High,parabank,ParaBank/US-03 Consultation des comptes,Cliquer sur le numéro du compte A,,"Le type, le solde et les opérations s'affichent"
+15,Manual,TC-15 Filtre des opérations par type,"Story : US-03
+Précondition : Compte A avec uniquement des débits.",Low,parabank,ParaBank/US-03 Consultation des comptes,"Ouvrir le compte A, choisir « Credit », cliquer sur « Go »",Type : Credit,Aucun débit n'est affiché
+16,Manual,TC-16 Ouverture d'un compte épargne,"Story : US-04
+Précondition : Client connecté avec 515,50 $ sur le compte A.",High,parabank,ParaBank/US-04 Ouverture d'un compte,"Ouvrir « Open New Account », choisir SAVINGS et le compte A, puis valider",Type : SAVINGS,Un nouveau numéro de compte s'affiche
+16,,,,,,,Ouvrir « Accounts Overview »,,"Compte A : 415,50 $. Nouveau compte : 100 $"
+17,Manual,TC-17 Ouverture d'un compte avec un solde insuffisant,"Story : US-04
+Précondition : Compte A avec moins de 100 $ (-84,50 $ pendant l'exécution).",High,parabank,ParaBank/US-04 Ouverture d'un compte,Ouvrir un compte CHECKING depuis le compte A,Type : CHECKING,"Ouverture refusée avec un message, solde inchangé"
+18,Manual,TC-18 Virement valide de 50 $,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+18,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 50,"Message de confirmation. A : 365,50 $, B : 150 $"
+18,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+19,Manual,TC-19 Virement avec un montant négatif,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+19,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : -50,"Virement refusé avec un message, soldes inchangés"
+19,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+20,Manual,TC-20 Virement de 0 $,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+20,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 0,Virement refusé avec un message
+20,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+21,Manual,TC-21 Virement sans montant,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+21,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : (vide),Un message demande le montant
+21,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+22,Manual,TC-22 Virement avec des lettres dans le montant,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+22,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : abc,Un message signale un montant invalide
+22,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+23,Manual,TC-23 Virement supérieur au solde,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $. (A à 404,95 $ pendant l'exécution)",High,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+23,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 999999,Virement refusé pour solde insuffisant
+23,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+24,Manual,TC-24 Virement vers le même compte,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Low,parabank,ParaBank/US-05 Virement entre comptes,"Ouvrir « Transfer Funds », choisir A comme source et comme cible, puis valider",Montant : 5,Virement refusé avec un message
+25,Manual,"TC-25 Virement avec 3 décimales (à faire en dernier, avec un client jetable)","Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+25,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 10.555,Montant refusé avec un message
+25,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+26,Manual,TC-26 Virement avec 2 décimales,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+26,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 10.55,"Virement accepté. A : 404,95 $, B : 110,55 $"
+26,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+27,Manual,TC-27 Virement avec une virgule dans le montant,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Low,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+27,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »","Montant : 10,50","Montant accepté, ou message qui explique le format"
+27,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+28,Manual,TC-28 Paiement valide de 20 $,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-06 Paiement d'une facture,Ouvrir « Bill Pay » et remplir le bénéficiaire,"EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345",Les champs acceptent la saisie
+28,,,,,,,"Saisir le montant, choisir le compte A, cliquer sur « Send Payment »",Montant : 20,"Paiement confirmé. A : 395,50 $"
+28,,,,,,,Ouvrir « Accounts Overview »,,Le solde correspond au résultat attendu
+29,Manual,TC-29 Numéros de compte du bénéficiaire différents,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-06 Paiement d'une facture,"Remplir « Bill Pay » avec deux numéros différents, puis valider",12345 et 99999,Paiement refusé avec un message
+30,Manual,TC-30 Paiement avec un montant négatif,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-06 Paiement d'une facture,Ouvrir « Bill Pay » et remplir le bénéficiaire,"EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345",Les champs acceptent la saisie
+30,,,,,,,"Saisir le montant, choisir le compte A, cliquer sur « Send Payment »",Montant : -20,"Paiement refusé avec un message, solde inchangé"
+30,,,,,,,Ouvrir « Accounts Overview »,,Le solde correspond au résultat attendu
+31,Manual,TC-31 Paiement de 0 $,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Low,parabank,ParaBank/US-06 Paiement d'une facture,Ouvrir « Bill Pay » et remplir le bénéficiaire,"EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345",Les champs acceptent la saisie
+31,,,,,,,"Saisir le montant, choisir le compte A, cliquer sur « Send Payment »",Montant : 0,Paiement refusé avec un message
+31,,,,,,,Ouvrir « Accounts Overview »,,Le solde correspond au résultat attendu
+32,Manual,TC-32 Paiement supérieur au solde,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-06 Paiement d'une facture,Ouvrir « Bill Pay » et remplir le bénéficiaire,"EDF Demo, 2 rue Test, Lyon, RA, 69001, 0200000000, compte 12345",Les champs acceptent la saisie
+32,,,,,,,"Saisir le montant, choisir le compte A, cliquer sur « Send Payment »",Montant : 99999,Paiement refusé pour solde insuffisant
+32,,,,,,,Ouvrir « Accounts Overview »,,Le solde correspond au résultat attendu
+33,Manual,TC-33 Paiement avec tous les champs vides,"Story : US-06
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-06 Paiement d'une facture,Ouvrir « Bill Pay » et cliquer sur « Send Payment »,,Un message par champ obligatoire
+34,Manual,TC-34 Recherche par montant,"Story : US-07
+Précondition : Compte A avec un virement de 50 $.",Medium,parabank,ParaBank/US-07 Recherche d'opérations,Ouvrir « Find Transactions » et choisir le compte A,,Le formulaire de recherche s'affiche
+34,,,,,,,Remplir « Find by Amount » et cliquer sur « Find Transactions »,50,Seule l'opération de 50 $ s'affiche
+35,Manual,TC-35 Recherche par date,"Story : US-07
+Précondition : Compte A avec 2 opérations du jour.",Medium,parabank,ParaBank/US-07 Recherche d'opérations,Ouvrir « Find Transactions » et choisir le compte A,,Le formulaire de recherche s'affiche
+35,,,,,,,Remplir « Find by Date » et cliquer sur « Find Transactions »,"Date du jour, MM-DD-YYYY",Les 2 opérations du jour s'affichent
+36,Manual,TC-36 Recherche par période,"Story : US-07
+Précondition : Compte A avec 2 opérations en décembre 2026.",Medium,parabank,ParaBank/US-07 Recherche d'opérations,Ouvrir « Find Transactions » et choisir le compte A,,Le formulaire de recherche s'affiche
+36,,,,,,,Remplir « Find by Date Range » et cliquer sur « Find Transactions »,12-01-2026 à 12-31-2026,Les 2 opérations s'affichent
+37,Manual,TC-37 Recherche avec une date invalide,"Story : US-07
+Précondition : Client connecté.",Low,parabank,ParaBank/US-07 Recherche d'opérations,Ouvrir « Find Transactions » et choisir le compte A,,Le formulaire de recherche s'affiche
+37,,,,,,,Remplir « Find by Date » et cliquer sur « Find Transactions »,99-99-2026,Un message signale la date invalide
+38,Manual,TC-38 Recherche avec une période inversée,"Story : US-07
+Précondition : Client connecté.",Low,parabank,ParaBank/US-07 Recherche d'opérations,Ouvrir « Find Transactions » et choisir le compte A,,Le formulaire de recherche s'affiche
+38,,,,,,,Remplir « Find by Date Range » et cliquer sur « Find Transactions »,12-31-2026 à 01-01-2026,Un message signale la période incorrecte
+39,Manual,TC-39 Demande de prêt acceptée,"Story : US-08
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",High,parabank,ParaBank/US-08 Demande de prêt,"Ouvrir « Request Loan », remplir, choisir le compte A, puis valider","Montant 100, apport 10",Statut « Approved » et nouveau compte de prêt
+39,,,,,,,Ouvrir « Accounts Overview »,,"A : 405,50 $. Compte de prêt : 100 $"
+40,Manual,TC-40 Demande de prêt trop élevée,"Story : US-08
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-08 Demande de prêt,Demander un prêt très élevé avec un petit apport,"Montant 1000000, apport 10",Statut « Denied » avec une explication
+41,Manual,TC-41 Demande de prêt avec les champs vides,"Story : US-08
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-08 Demande de prêt,Cliquer sur « Apply Now » sans montant ni apport,,Un message demande les montants
+42,Manual,TC-42 Demande de prêt avec un montant négatif,"Story : US-08
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-08 Demande de prêt,Demander un prêt négatif,"Montant -100, apport 10","Demande refusée, soldes inchangés"
+43,Manual,TC-43 Modification de la ville,"Story : US-09
+Précondition : Client connecté.",Medium,parabank,ParaBank/US-09 Mise à jour du profil,"Ouvrir « Update Contact Info », changer la ville, puis valider",Lille,Message de confirmation
+43,,,,,,,Rouvrir la page,,La ville affichée est Lille
+44,Manual,TC-44 Modification avec un prénom vide,"Story : US-09
+Précondition : Client connecté.",Low,parabank,ParaBank/US-09 Mise à jour du profil,"Vider le prénom, puis valider",,Modification refusée avec un message
+45,Manual,TC-45 Virement valide sur Firefox ou Edge,"Story : US-05
+Précondition : Client connecté. Compte A (courant) : 415,50 $. Compte B (épargne) : 100 $.",Medium,parabank,ParaBank/US-05 Virement entre comptes,Ouvrir « Transfer Funds »,,Le formulaire de virement s'affiche
+45,,,,,,,"Saisir le montant, choisir A vers B, cliquer sur « Transfer »",Montant : 50,Même résultat que sur Chrome
+45,,,,,,,Ouvrir « Accounts Overview »,,Les soldes correspondent au résultat attendu
+46,Manual,TC-46 Affichage des comptes sur un écran de téléphone,"Story : US-03
+Précondition : Client connecté, DevTools en mode mobile.",Low,parabank,ParaBank/US-03 Consultation des comptes,Ouvrir « Accounts Overview » en 390 x 844,,Tout est lisible sans défilement horizontal
+47,Manual,TC-47 Connexion au clavier uniquement,"Story : US-02
+Précondition : Client déconnecté.",Low,parabank,"ParaBank/US-02 Connexion, déconnexion et identifiants oubliés","Aller aux champs avec Tab, puis valider avec Entrée",,Le focus est visible et la connexion fonctionne
+48,Manual,API-01 API : Connexion valide,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/login/{{username}}/{{password}},,200 et les données du client
+49,Manual,API-02 API : Connexion avec un mauvais mot de passe,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/login/{{username}}/mauvais,,Code 4xx et message d'erreur
+50,Manual,API-03 API : Lire un client,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/customers/{{customerId}},,200 et les données du client
+51,Manual,API-04 API : Lire un client sans authentification,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/customers/{{customerId}},,401 ou 403 sans authentification
+52,Manual,API-05 API : Lire un client inexistant,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/customers/99999999,,Code 4xx et message d'erreur
+53,Manual,API-06 API : Lister les comptes d'un client,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/customers/{{customerId}}/accounts,,200 et les deux comptes
+54,Manual,API-07 API : Lire un compte,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/accounts/{{accountA}},,"200, solde identique au site"
+55,Manual,API-08 API : Lire un compte inexistant,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/accounts/99999999,,Code 4xx et message d'erreur
+56,Manual,API-09 API : Virement valide de 25 $,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=25,,"200, compte A débité de 25 $"
+57,Manual,API-10 API : Virement avec un montant négatif,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=-25,,"Code 4xx, soldes inchangés"
+58,Manual,API-11 API : Virement supérieur au solde,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=99999,,"Code 4xx, soldes inchangés"
+59,Manual,API-12 API : Virement sans le paramètre amount,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}},,400 et message sur le paramètre manquant
+60,Manual,API-13 API : Virement vers un compte inexistant,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId=99999999&amount=1,,Code 4xx et message d'erreur
+61,Manual,API-14 API : Virement avec la méthode GET,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Low,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=1,,405
+62,Manual,API-15 API : Dépôt de 100 $,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/deposit?accountId={{accountB}}&amount=100,,200 et confirmation
+63,Manual,API-16 API : Dépôt négatif,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",High,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/deposit?accountId={{accountB}}&amount=-100,,"Code 4xx, solde inchangé"
+64,Manual,API-17 API : Ouvrir un compte épargne,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/createAccount?customerId={{customerId}}&newAccountType=1&fromAccountId={{accountB}},,200 et un nouveau compte SAVINGS
+65,Manual,API-18 API : Rechercher les opérations par montant,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer GET {{baseUrl}}/accounts/{{accountA}}/transactions/amount/25,,200 et l'opération de 25 $
+66,Manual,API-19 API : Demander un prêt,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/requestLoan?customerId={{customerId}}&amount=100&downPayment=10&fromAccountId={{accountB}},,200 et une décision
+67,Manual,API-20 API : Payer une facture,"Story : US-10
+Précondition : Variables Postman remplies. Comptes A et B existants.",Medium,parabank,ParaBank/US-10 Services API,Envoyer POST {{baseUrl}}/billpay?accountId={{accountB}}&amount=5,"{""name"":""EDF Demo"",""address"":{""street"":""2 rue Test"",""city"":""Lyon"",""state"":""RA"",""zipCode"":""69001""},""phoneNumber"":""0200000000"",""accountNumber"":12345}",200 et le détail du paiement

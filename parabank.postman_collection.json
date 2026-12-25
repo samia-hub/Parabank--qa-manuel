@@ -1,0 +1,666 @@
+{
+  "info": {
+    "_postman_id": "baf57ea6-358e-5c16-a697-64456b0ff3b2",
+    "name": "ParaBank : tests API manuels",
+    "description": "Remplir les variables username, password, customerId, accountA et accountB avec un client fictif. Lancer API-01 pour lire customerId, puis API-06 pour lire les numéros de comptes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 Connexion valide",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login/{{username}}/{{password}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login",
+            "{{username}}",
+            "{{password}}"
+          ]
+        },
+        "description": "Attendu : 200 et les données du client\n\nObservé le 21/12/2026 : PASS. 200, données du client. Remarque : le mot de passe circule dans l'adresse."
+      },
+      "response": []
+    },
+    {
+      "name": "API-02 Connexion avec un mauvais mot de passe",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/login/{{username}}/mauvais",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login",
+            "{{username}}",
+            "mauvais"
+          ]
+        },
+        "description": "Attendu : Code 4xx et message d'erreur\n\nObservé le 21/12/2026 : PASS. 400, « Invalid username and/or password ». Remarque : 401 serait plus précis."
+      },
+      "response": []
+    },
+    {
+      "name": "API-03 Lire un client",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Attendu : 200 et les données du client\n\nObservé le 21/12/2026 : PASS. 200, données exactes."
+      },
+      "response": []
+    },
+    {
+      "name": "API-04 Lire un client sans authentification",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Attendu : 401 ou 403 sans authentification\n\nObservé le 21/12/2026 : FAIL. 200, nom, adresse, téléphone et SSN renvoyés sans jeton ni cookie.\n\nBug : BUG-02"
+      },
+      "response": []
+    },
+    {
+      "name": "API-05 Lire un client inexistant",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/99999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "99999999"
+          ]
+        },
+        "description": "Attendu : Code 4xx et message d'erreur\n\nObservé le 21/12/2026 : PASS. 400, « Could not find customer #99999999 ». Remarque : 404 serait plus précis."
+      },
+      "response": []
+    },
+    {
+      "name": "API-06 Lister les comptes d'un client",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}/accounts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}",
+            "accounts"
+          ]
+        },
+        "description": "Attendu : 200 et les deux comptes\n\nObservé le 21/12/2026 : PASS. 200, compte A 415,50 $ et compte B 100 $."
+      },
+      "response": []
+    },
+    {
+      "name": "API-07 Lire un compte",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountA}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountA}}"
+          ]
+        },
+        "description": "Attendu : 200, solde identique au site\n\nObservé le 21/12/2026 : PASS. 200, solde 415,50 $."
+      },
+      "response": []
+    },
+    {
+      "name": "API-08 Lire un compte inexistant",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/99999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "99999999"
+          ]
+        },
+        "description": "Attendu : Code 4xx et message d'erreur\n\nObservé le 21/12/2026 : PASS. 400, « Could not find account #99999999 »."
+      },
+      "response": []
+    },
+    {
+      "name": "API-09 Virement valide de 25 $",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "25"
+            }
+          ]
+        },
+        "description": "Attendu : 200, compte A débité de 25 $\n\nObservé le 21/12/2026 : PASS. 200. Compte A : de 415,50 $ à 390,50 $."
+      },
+      "response": []
+    },
+    {
+      "name": "API-10 Virement avec un montant négatif",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=-25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "-25"
+            }
+          ]
+        },
+        "description": "Attendu : Code 4xx, soldes inchangés\n\nObservé le 21/12/2026 : FAIL. 200, « Successfully transferred $-25 ».\n\nBug : BUG-04"
+      },
+      "response": []
+    },
+    {
+      "name": "API-11 Virement supérieur au solde",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "99999"
+            }
+          ]
+        },
+        "description": "Attendu : Code 4xx, soldes inchangés\n\nObservé le 21/12/2026 : FAIL. 200. Compte A à -99 583,50 $.\n\nBug : BUG-05"
+      },
+      "response": []
+    },
+    {
+      "name": "API-12 Virement sans le paramètre amount",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "{{accountB}}"
+            }
+          ]
+        },
+        "description": "Attendu : 400 et message sur le paramètre manquant\n\nObservé le 21/12/2026 : FAIL. 500 et une page HTML d'erreur.\n\nBug : BUG-14"
+      },
+      "response": []
+    },
+    {
+      "name": "API-13 Virement vers un compte inexistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId=99999999&amount=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "99999999"
+            },
+            {
+              "key": "amount",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Attendu : Code 4xx et message d'erreur\n\nObservé le 21/12/2026 : PASS. 400, « Could not find account number ... »."
+      },
+      "response": []
+    },
+    {
+      "name": "API-14 Virement avec la méthode GET",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId={{accountA}}&toAccountId={{accountB}}&amount=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "{{accountA}}"
+            },
+            {
+              "key": "toAccountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Attendu : 405\n\nObservé le 21/12/2026 : PASS. 405."
+      },
+      "response": []
+    },
+    {
+      "name": "API-15 Dépôt de 100 $",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/deposit?accountId={{accountB}}&amount=100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deposit"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "100"
+            }
+          ]
+        },
+        "description": "Attendu : 200 et confirmation\n\nObservé le 21/12/2026 : PASS. 200, « Successfully deposited $100 »."
+      },
+      "response": []
+    },
+    {
+      "name": "API-16 Dépôt négatif",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/deposit?accountId={{accountB}}&amount=-100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deposit"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "-100"
+            }
+          ]
+        },
+        "description": "Attendu : Code 4xx, solde inchangé\n\nObservé le 21/12/2026 : FAIL. 200, « Successfully deposited $-100 ».\n\nBug : BUG-09"
+      },
+      "response": []
+    },
+    {
+      "name": "API-17 Ouvrir un compte épargne",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/createAccount?customerId={{customerId}}&newAccountType=1&fromAccountId={{accountB}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "createAccount"
+          ],
+          "query": [
+            {
+              "key": "customerId",
+              "value": "{{customerId}}"
+            },
+            {
+              "key": "newAccountType",
+              "value": "1"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "{{accountB}}"
+            }
+          ]
+        },
+        "description": "Attendu : 200 et un nouveau compte SAVINGS\n\nObservé le 21/12/2026 : PASS. 200, nouveau compte SAVINGS."
+      },
+      "response": []
+    },
+    {
+      "name": "API-18 Rechercher les opérations par montant",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountA}}/transactions/amount/25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountA}}",
+            "transactions",
+            "amount",
+            "25"
+          ]
+        },
+        "description": "Attendu : 200 et l'opération de 25 $\n\nObservé le 21/12/2026 : PASS. 200, une opération de 25 $."
+      },
+      "response": []
+    },
+    {
+      "name": "API-19 Demander un prêt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/requestLoan?customerId={{customerId}}&amount=100&downPayment=10&fromAccountId={{accountB}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "requestLoan"
+          ],
+          "query": [
+            {
+              "key": "customerId",
+              "value": "{{customerId}}"
+            },
+            {
+              "key": "amount",
+              "value": "100"
+            },
+            {
+              "key": "downPayment",
+              "value": "10"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "{{accountB}}"
+            }
+          ]
+        },
+        "description": "Attendu : 200 et une décision\n\nObservé le 21/12/2026 : PASS. 200, approved = true."
+      },
+      "response": []
+    },
+    {
+      "name": "API-20 Payer une facture",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/billpay?accountId={{accountB}}&amount=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "billpay"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "{{accountB}}"
+            },
+            {
+              "key": "amount",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Attendu : 200 et le détail du paiement\n\nObservé le 21/12/2026 : PASS. 200, bénéficiaire et montant exacts.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"EDF Demo\",\n  \"address\": {\n    \"street\": \"2 rue Test\",\n    \"city\": \"Lyon\",\n    \"state\": \"RA\",\n    \"zipCode\": \"69001\"\n  },\n  \"phoneNumber\": \"0200000000\",\n  \"accountNumber\": 12345\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://parabank.parasoft.com/parabank/services/bank"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "customerId",
+      "value": ""
+    },
+    {
+      "key": "accountA",
+      "value": ""
+    },
+    {
+      "key": "accountB",
+      "value": ""
+    }
+  ]
+}

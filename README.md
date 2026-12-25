@@ -4,10 +4,6 @@ Projet personnel de QA manuel, du plan de test au bilan, sur le site de démonst
 
 **Résultat : 67 cas de test, 64 exécutés, 17 bugs signalés.** Le plus grave : un virement à 3 décimales rend les comptes du client inaccessibles.
 
-![Le mot de passe s'affiche en clair](captures/LOOKUP-ok.png)
-
-*BUG-03 : la page « Forgot login info? » affiche le mot de passe en clair (client fictif).*
-
 ## Contenu
 
 | Étape | Livrable |
@@ -23,11 +19,5 @@ Projet personnel de QA manuel, du plan de test au bilan, sur le site de démonst
 
 ## Outils
 
-Jira, Xray, Postman, SQL (SQLite et DBeaver), Chrome DevTools.
+Jira, Xray, Postman, SQL , Chrome DevTools.
 
-## Méthode
-
-- Tous les tests se jouent à la main : le dépôt ne contient aucun script d'automatisation.
-- Les cas de test, les fiches de bugs et la première exécution du 21/12/2026 ont été préparés avec l'aide d'une IA (Claude).
-- Mes propres exécutions sont notées dans les colonnes « Mon résultat » de [resultats-execution.csv](xray/resultats-execution.csv).
-- Les données sont fictives. La base SQL est une base d'entraînement, pas celle de ParaBank.

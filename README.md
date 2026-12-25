@@ -8,14 +8,14 @@ Projet personnel de QA manuel, du plan de test au bilan, sur le site de démonst
 
 | Étape | Livrable |
 |---|---|
-| 1. Préparer | [Plan de test](docs/01-plan-de-test.md) |
+| 1. Préparer | [Plan de test](01-plan-de-test.md) |
 | 2. Décrire le besoin | [10 user stories](user-stories.csv) |
-| 3. Concevoir | [67 cas de test](docs/03-cas-de-test.md) |
-| 4. Exécuter | [Résultats](xray/resultats-execution.csv) |
-| 5. Tester l'API | [20 tests](api/tests-api.md) |
-| 6. Contrôler les données | [12 requêtes SQL](sql/requetes.sql), |
-| 7. Signaler | [17 fiches de bugs](docs/04-fiches-de-bugs.md),|
-| 8. Conclure | [Bilan de test](docs/05-bilan-de-test.md) |
+| 3. Concevoir | [67 cas de test](03-cas-de-test.md) |
+| 4. Exécuter | [Résultats](resultats-execution.csv) |
+| 5. Tester l'API | [20 tests](atests-api.md) |
+| 6. Contrôler les données | [12 requêtes SQL](requetes.sql), |
+| 7. Signaler | [17 fiches de bugs](bugs.csv),|
+| 8. Conclure | [Bilan de test](05-bilan-de-test.md) |
 
 ## Outils
 

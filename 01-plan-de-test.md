@@ -29,7 +29,7 @@ Tous les tests sont manuels. Le projet ne contient aucun script d'automatisation
 | Jira | User stories et bugs |
 | Xray | Cas de test, exécution et couverture |
 | Postman | Tests d'API |
-| SQLite et DBeaver | Contrôles SQL |
+| SQL | Contrôles SQL |
 | Chrome DevTools | Codes HTTP et affichage mobile |
 
 ## Environnement et données
